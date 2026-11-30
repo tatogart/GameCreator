@@ -1,0 +1,7 @@
+node_modules/
+dist/
+release/
+src/generated/
+package-lock.json
+docs/SPECIFICATION.ru.md
+public/blockly-media/

@@ -1,0 +1,70 @@
+{
+  "name": "gamecreator",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Офлайн-редактор 2D-игр GameCreator",
+  "author": "GameCreator contributors",
+  "license": "MIT",
+  "main": "electron/main.cjs",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "predev": "node scripts/build-runtime.mjs",
+    "dev": "vite --host 0.0.0.0 --port 3000",
+    "typecheck": "tsc --noEmit",
+    "build": "npm run typecheck && node scripts/build-runtime.mjs && vite build",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "desktop": "npm run build && electron .",
+    "dist:win": "npm run build && electron-builder --win nsis",
+    "dist:linux": "npm run build && electron-builder --linux AppImage",
+    "pretest": "node scripts/build-runtime.mjs",
+    "setup:desktop": "node node_modules/electron/install.js",
+    "format": "prettier --write src electron scripts tests *.ts *.json *.html docs/*.md README.md",
+    "format:check": "prettier --check src electron scripts tests *.ts *.json *.html docs/*.md README.md"
+  },
+  "dependencies": {
+    "blockly": "13.5.0",
+    "lucide-react": "^0.577.0",
+    "matter-js": "0.20.0",
+    "monaco-editor": "0.58.0",
+    "pixi.js": "8.23.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "zod": "^4.0.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.56.0",
+    "@types/matter-js": "^0.20.0",
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "electron": "45.5.0",
+    "electron-builder": "26.18.0",
+    "esbuild": "^0.28.0",
+    "prettier": "3.10.1",
+    "typescript": "7.0.2",
+    "vite": "8.4.0",
+    "vitest": "5.1.2"
+  },
+  "build": {
+    "appId": "org.gamecreator.studio",
+    "productName": "GameCreator",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "electron/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": "nsis"
+    },
+    "linux": {
+      "target": "AppImage"
+    }
+  }
+}
